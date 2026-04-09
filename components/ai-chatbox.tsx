@@ -48,24 +48,25 @@ export const AIChatbox = ({ projectId }: Props) => {
         const cleanMessage = message.trim() ?? ""
 
         try {
-            if (!cleanMessage && attacheFile) {
-                toast.error("Type a message or upload an image")
-                return;
-            }
+            // if (!cleanMessage && attacheFile) {
+            //     toast.error("Type a message or upload an image")
+            //     return;
+            // }
 
-            const files = [attacheFile as File]
-            const res = await startUpload(files)
-            const url = res?.[0]?.ufsUrl;
+            // const files = [attacheFile as File]
+            // const res = await startUpload(files)
+            // const url = res?.[0]?.ufsUrl;
 
-            if (!projectId) {
-                const res = await apiClient.projects.post()
+            // if (!projectId) {
+            //     const res = await apiClient.projects.post()
 
-                if (res) {
-                    // router.push(`/projects/${res.data.id}`)
-                }
-            }
+            //     if (res) {
+            //         // router.push(`/projects/${res.data.id}`)
+            //     }
+            // }
 
-            await apiClient.messages.post({})
+            // await apiClient.messages.post({})
+            await apiClient.messages.post({ message: cleanMessage })
 
         } catch (error) {
             toast.error(error instanceof Error ? error.message : "Upload failed")
